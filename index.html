@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>English Talk</title>
+<meta name="description" content="Speak English with a partner. Pick a topic, answer by voice, get corrected." />
+<meta name="theme-color" content="#0b1220" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="English Talk" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <button id="btnHome" class="ghost icon" title="Topics">☰</button>
+    <div class="brand">English Talk</div>
+    <div class="ver" id="ver">v1.0.0</div>
+  </header>
+
+  <main>
+    <section id="screenHome" class="screen">
+      <h1>Speak English</h1>
+      <p class="lead">Pick a topic. I speak first. You answer with your voice. If it is wrong, I tell you the right way and you say it again.</p>
+      <div id="topicGrid" class="grid"></div>
+      <p class="tiny">Chrome on Android. Allow the microphone when Chrome asks.</p>
+    </section>
+
+    <section id="screenScenes" class="screen hidden">
+      <h2 id="scenesTitle">Topic</h2>
+      <div id="sceneList" class="list"></div>
+    </section>
+
+    <section id="screenChat" class="screen chat hidden">
+      <div class="chatHead">
+        <div id="chatTitle" class="chatTitle">Scene</div>
+        <div id="chatStats" class="stats">0 / 0</div>
+      </div>
+      <div id="log" class="log"></div>
+      <div id="status" class="status">Ready</div>
+      <div class="controls">
+        <button id="btnMic" class="mic" aria-label="Speak">
+          <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5V6a3.5 3.5 0 1 0-7 0v5.5A3.5 3.5 0 0 0 12 15Z"/><path fill="currentColor" d="M18 11.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.92V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.58a6 6 0 0 0 5-5.92Z"/></svg>
+        </button>
+        <div class="smallBtns">
+          <button id="btnReplay" class="ghost sm">Listen again</button>
+          <button id="btnText" class="ghost sm">Show text</button>
+          <button id="btnSkip" class="ghost sm">Skip</button>
+          <button id="btnType" class="ghost sm">Type</button>
+        </div>
+      </div>
+      <div id="typeRow" class="typeRow hidden">
+        <input id="typeInput" type="text" placeholder="Type your answer in English" autocomplete="off" autocapitalize="sentences" />
+        <button id="typeSend" class="primary">Send</button>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">Created by Mina Fam</footer>
+</div>
+<script src="logic.js"></script>
+<script src="dialogues.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
